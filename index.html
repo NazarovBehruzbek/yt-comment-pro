@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YT Comment &amp; Timestamp Pro — Filter YouTube Comments &amp; Extract Chapters</title>
+    <meta
+      name="description"
+      content="Chrome extension to search YouTube comments, detect questions in English/Russian/Uzbek, extract video timestamps, and export to CSV, JSON, and Markdown."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">
+          <img src="./favicon.svg" alt="YT Comment & Timestamp Pro logo" />
+          <span>YT Comment &amp; Timestamp Pro</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
+          <a href="./privacy.html" data-i18n="nav_privacy">Privacy</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+          </div>
+          <a href="#pricing" class="btn btn-primary btn-sm" data-i18n="nav_cta">
+            Get Pro · $2/mo
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow" data-i18n="hero_eyebrow">
+              Chrome Extension · Works directly on YouTube
+            </span>
+            <h1 data-i18n="hero_title">
+              Filter thousands of YouTube comments &amp; extract timestamps in seconds.
+            </h1>
+            <p class="lead" data-i18n="hero_subtitle">
+              Built for creators, researchers, and viewers. Find real questions across English,
+              Russian, and Uzbek, jump straight to moments in the video, and export clean spreadsheets
+              — all inside your browser.
+            </p>
+            <div class="hero-cta">
+              <a
+                href="#pricing"
+                class="btn btn-primary"
+                data-i18n="hero_primary_btn"
+              >
+                Upgrade to Pro ($2/month)
+              </a>
+              <a
+                href="https://t.me/Bexruzbek_Nazarov"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+                data-i18n="hero_secondary_btn"
+              >
+                Contact Support
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span data-i18n="hero_meta_1">✓ 100% browser-side processing</span>
+              <span data-i18n="hero_meta_2">✓ Fast background loading up to 2,000 comments</span>
+              <span data-i18n="hero_meta_3">✓ Cancel anytime</span>
+            </div>
+          </div>
+
+          <div class="preview-card" aria-label="Extension UI preview">
+            <div class="preview-header">
+              <div class="preview-title">
+                <span>YT Comment &amp; Timestamp Pro</span>
+                <span class="preview-badge">PRO</span>
+              </div>
+              <div class="preview-tabs">
+                <button
+                  type="button"
+                  class="preview-tab active"
+                  data-preview-tab="comments"
+                  data-i18n="preview_tab_comments"
+                >
+                  Comments
+                </button>
+                <button
+                  type="button"
+                  class="preview-tab"
+                  data-preview-tab="timestamps"
+                  data-i18n="preview_tab_timestamps"
+                >
+                  Timestamps
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-body" id="preview-comments">
+              <div class="mock-search" data-i18n="preview_search">
+                Search comments, keywords, or @author...
+              </div>
+              <div class="mock-chips">
+                <span class="mock-chip">All (1,420)</span>
+                <span class="mock-chip active">Questions (184)</span>
+                <span class="mock-chip">Creator Hearted (12)</span>
+                <span class="mock-chip">10+ Likes (95)</span>
+              </div>
+              <div class="mock-item">
+                <div class="mock-item-head">
+                  <strong>@DevLearner</strong>
+                  <span>248 likes</span>
+                </div>
+                <div>
+                  How did you configure the audio compressor at
+                  <span class="mock-ts">04:18</span>?
+                </div>
+              </div>
+              <div class="mock-item">
+                <div class="mock-item-head">
+                  <strong>@TashkentTech</strong>
+                  <span>91 likes</span>
+                </div>
+                <div>
+                  Qanday qilib <span class="mock-ts">11:05</span> dagi sozlamani eksport qilsa
+                  bo‘ladi?
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-body" id="preview-timestamps" hidden>
+              <div class="mock-item">
+                <div class="mock-item-head">
+                  <span class="mock-ts">00:00</span>
+                  <span>Description</span>
+                </div>
+                <div><strong>Introduction &amp; Setup Overview</strong></div>
+              </div>
+              <div class="mock-item">
+                <div class="mock-item-head">
+                  <span class="mock-ts">04:18</span>
+                  <span>Description</span>
+                </div>
+                <div><strong>Audio Compressor Settings Walkthrough</strong></div>
+              </div>
+              <div class="mock-item">
+                <div class="mock-item-head">
+                  <span class="mock-ts">11:05</span>
+                  <span>Comment · @TashkentTech</span>
+                </div>
+                <div><strong>Export Configuration &amp; Final Check</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="features_title">Everything built for fast YouTube research</h2>
+            <p data-i18n="features_subtitle">
+              Designed to blend directly above YouTube comments in both light and dark modes.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="feature-card">
+              <h3 data-i18n="feat_1_title">Multilingual Question Finder</h3>
+              <p data-i18n="feat_1_desc">
+                Automatically flags questions using ? marks and interrogative words across English,
+                Russian, and Uzbek comments.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <h3 data-i18n="feat_2_title">Silent Background Loader</h3>
+              <p data-i18n="feat_2_desc">
+                Load up to 2,000 comments in seconds without jumping your scroll position while
+                watching the video.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <h3 data-i18n="feat_3_title">Interactive Timestamp TOC</h3>
+              <p data-i18n="feat_3_desc">
+                Extracts chapters from both the video description and viewer comments. Click any
+                timestamp to seek the player immediately.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <h3 data-i18n="feat_4_title">Top Topics &amp; Watchlist</h3>
+              <p data-i18n="feat_4_desc">
+                See the most discussed keywords in one strip and track your own custom keywords
+                across every video you open.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <h3 data-i18n="feat_5_title">Excel-Ready CSV &amp; JSON Export</h3>
+              <p data-i18n="feat_5_desc">
+                Download filtered comments or extracted timestamps as UTF-8 BOM CSV (clean Cyrillic
+                &amp; Uzbek in Excel), JSON, Markdown, or TXT.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <h3 data-i18n="feat_6_title">Private &amp; Client-Side</h3>
+              <p data-i18n="feat_6_desc">
+                Comments and preferences stay inside your browser. No external database ever stores
+                your YouTube browsing history.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="pricing_title">Simple, transparent pricing</h2>
+            <p data-i18n="pricing_subtitle">
+              Start free with core filtering and timestamps. Upgrade for $2/month when you need
+              bulk loading and CSV/JSON exports.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="price-card">
+              <div>
+                <h3 data-i18n="plan_free_name">Free</h3>
+                <div class="price-tag">$0 <span data-i18n="plan_free_period">/ forever</span></div>
+                <p data-i18n="plan_free_desc">Great for everyday viewing and quick lookups.</p>
+                <ul class="price-list">
+                  <li data-i18n="free_item_1">Live keyword search &amp; highlight</li>
+                  <li data-i18n="free_item_2">EN / RU / UZ question &amp; creator-heart filters</li>
+                  <li data-i18n="free_item_3">Load up to 100 comments per video</li>
+                  <li data-i18n="free_item_4">Interactive timestamp TOC &amp; Notion copy</li>
+                  <li data-i18n="free_item_5">Markdown (.md) and Text (.txt) export</li>
+                </ul>
+              </div>
+              <a href="#faq" class="btn btn-secondary" data-i18n="free_cta">Included by default</a>
+            </div>
+
+            <div class="price-card featured">
+              <div>
+                <h3 data-i18n="plan_pro_name">Pro</h3>
+                <div class="price-tag">$2 <span data-i18n="plan_pro_period">/ month</span></div>
+                <p data-i18n="plan_pro_desc">
+                  For creators, editors, and researchers analyzing large threads.
+                </p>
+                <ul class="price-list">
+                  <li data-i18n="pro_item_1">Everything in Free</li>
+                  <li data-i18n="pro_item_2">Fast background fetch up to 2,000 comments</li>
+                  <li data-i18n="pro_item_3">Excel-ready CSV (UTF-8 BOM) &amp; JSON export</li>
+                  <li data-i18n="pro_item_4">Custom Keyword Watchlist saved across videos</li>
+                  <li data-i18n="pro_item_5">Transferable license key across computers</li>
+                </ul>
+              </div>
+              <a
+                href="mailto:behruzbeknazarov001@gmail.com?subject=YT%20Comment%20%26%20Timestamp%20Pro%20Subscription"
+                class="btn btn-primary"
+                data-i18n="pro_cta"
+              >
+                Get Pro · $2/month
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3 data-i18n="faq_1_q">How do I activate my Pro license?</h3>
+              <p data-i18n="faq_1_a">
+                After subscribing, you receive a license key by email. Paste it inside the
+                extension popup or upgrade modal to unlock Pro across all open tabs immediately.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3 data-i18n="faq_2_q">Can I move my license to another computer?</h3>
+              <p data-i18n="faq_2_a">
+                Yes. Click "Deactivate License" inside the extension popup to free your activation
+                slot, then activate the same key on your new device.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3 data-i18n="faq_3_q">Does this extension collect my YouTube data?</h3>
+              <p data-i18n="faq_3_a">
+                No. All comment parsing, topic extraction, and exports happen locally in your
+                browser. See our Privacy Policy for full details.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3 data-i18n="faq_4_q">How do I report a bug or request a refund?</h3>
+              <p data-i18n="faq_4_a">
+                Contact support directly on Telegram (@Bexruzbek_Nazarov) or email
+                behruzbeknazarov001@gmail.com. Subscriptions can be canceled anytime.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          © <span id="year">2026</span> YT Comment &amp; Timestamp Pro ·
+          <a href="mailto:behruzbeknazarov001@gmail.com">behruzbeknazarov001@gmail.com</a> ·
+          <a href="https://t.me/Bexruzbek_Nazarov" target="_blank" rel="noopener noreferrer">
+            @Bexruzbek_Nazarov
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./refund.html">Refund Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Preview tab switching
+      document.querySelectorAll('[data-preview-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-preview-tab');
+          document.querySelectorAll('[data-preview-tab]').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          document.getElementById('preview-comments').hidden = target !== 'comments';
+          document.getElementById('preview-timestamps').hidden = target !== 'timestamps';
+        });
+      });
+
+      const I18N = {
+        en: {
+          nav_features: 'Features',
+          nav_pricing: 'Pricing',
+          nav_faq: 'FAQ',
+          nav_privacy: 'Privacy',
+          nav_cta: 'Get Pro · $2/mo',
+          hero_eyebrow: 'Chrome Extension · Works directly on YouTube',
+          hero_title: 'Filter thousands of YouTube comments & extract timestamps in seconds.',
+          hero_subtitle:
+            'Built for creators, researchers, and viewers. Find real questions across English, Russian, and Uzbek, jump straight to moments in the video, and export clean spreadsheets — all inside your browser.',
+          hero_primary_btn: 'Upgrade to Pro ($2/month)',
+          hero_secondary_btn: 'Contact Support',
+          hero_meta_1: '✓ 100% browser-side processing',
+          hero_meta_2: '✓ Fast background loading up to 2,000 comments',
+          hero_meta_3: '✓ Cancel anytime',
+          preview_tab_comments: 'Comments',
+          preview_tab_timestamps: 'Timestamps',
+          preview_search: 'Search comments, keywords, or @author...',
+          features_title: 'Everything built for fast YouTube research',
+          features_subtitle:
+            'Designed to blend directly above YouTube comments in both light and dark modes.',
+          feat_1_title: 'Multilingual Question Finder',
+          feat_1_desc:
+            'Automatically flags questions using ? marks and interrogative words across English, Russian, and Uzbek comments.',
+          feat_2_title: 'Silent Background Loader',
+          feat_2_desc:
+            'Load up to 2,000 comments in seconds without jumping your scroll position while watching the video.',
+          feat_3_title: 'Interactive Timestamp TOC',
+          feat_3_desc:
+            'Extracts chapters from both the video description and viewer comments. Click any timestamp to seek the player immediately.',
+          feat_4_title: 'Top Topics & Watchlist',
+          feat_4_desc:
+            'See the most discussed keywords in one strip and track your own custom keywords across every video you open.',
+          feat_5_title: 'Excel-Ready CSV & JSON Export',
+          feat_5_desc:
+            'Download filtered comments or extracted timestamps as UTF-8 BOM CSV (clean Cyrillic & Uzbek in Excel), JSON, Markdown, or TXT.',
+          feat_6_title: 'Private & Client-Side',
+          feat_6_desc:
+            'Comments and preferences stay inside your browser. No external database ever stores your YouTube browsing history.',
+          pricing_title: 'Simple, transparent pricing',
+          pricing_subtitle:
+            'Start free with core filtering and timestamps. Upgrade for $2/month when you need bulk loading and CSV/JSON exports.',
+          plan_free_name: 'Free',
+          plan_free_period: '/ forever',
+          plan_free_desc: 'Great for everyday viewing and quick lookups.',
+          free_item_1: 'Live keyword search & highlight',
+          free_item_2: 'EN / RU / UZ question & creator-heart filters',
+          free_item_3: 'Load up to 100 comments per video',
+          free_item_4: 'Interactive timestamp TOC & Notion copy',
+          free_item_5: 'Markdown (.md) and Text (.txt) export',
+          free_cta: 'Included by default',
+          plan_pro_name: 'Pro',
+          plan_pro_period: '/ month',
+          plan_pro_desc: 'For creators, editors, and researchers analyzing large threads.',
+          pro_item_1: 'Everything in Free',
+          pro_item_2: 'Fast background fetch up to 2,000 comments',
+          pro_item_3: 'Excel-ready CSV (UTF-8 BOM) & JSON export',
+          pro_item_4: 'Custom Keyword Watchlist saved across videos',
+          pro_item_5: 'Transferable license key across computers',
+          pro_cta: 'Get Pro · $2/month',
+          faq_title: 'Frequently Asked Questions',
+          faq_1_q: 'How do I activate my Pro license?',
+          faq_1_a:
+            'After subscribing, you receive a license key by email. Paste it inside the extension popup or upgrade modal to unlock Pro across all open tabs immediately.',
+          faq_2_q: 'Can I move my license to another computer?',
+          faq_2_a:
+            'Yes. Click "Deactivate License" inside the extension popup to free your activation slot, then activate the same key on your new device.',
+          faq_3_q: 'Does this extension collect my YouTube data?',
+          faq_3_a:
+            'No. All comment parsing, topic extraction, and exports happen locally in your browser. See our Privacy Policy for full details.',
+          faq_4_q: 'How do I report a bug or request a refund?',
+          faq_4_a:
+            'Contact support directly on Telegram (@Bexruzbek_Nazarov) or email behruzbeknazarov001@gmail.com. Subscriptions can be canceled anytime.',
+        },
+        ru: {
+          nav_features: 'Возможности',
+          nav_pricing: 'Тарифы',
+          nav_faq: 'Вопросы',
+          nav_privacy: 'Приватность',
+          nav_cta: 'Pro · $2/мес',
+          hero_eyebrow: 'Расширение Chrome · Работает прямо на YouTube',
+          hero_title: 'Фильтруйте тысячи комментариев YouTube и извлекайте таймкоды за секунды.',
+          hero_subtitle:
+            'Создано для авторов, исследователей и зрителей. Находите вопросы на английском, русском и узбекском, переходите к нужным моментам видео и экспортируйте таблицы прямо в браузере.',
+          hero_primary_btn: 'Перейти на Pro ($2/мес)',
+          hero_secondary_btn: 'Поддержка',
+          hero_meta_1: '✓ 100% обработка локально в браузере',
+          hero_meta_2: '✓ Фоновая загрузка до 2 000 комментариев',
+          hero_meta_3: '✓ Отмена в любой момент',
+          preview_tab_comments: 'Комментарии',
+          preview_tab_timestamps: 'Таймкоды',
+          preview_search: 'Поиск по тексту, словам или @автору...',
+          features_title: 'Всё для быстрого анализа YouTube',
+          features_subtitle:
+            'Панель встраивается над комментариями YouTube и поддерживает светлую и тёмную темы.',
+          feat_1_title: 'Поиск вопросов на 3 языках',
+          feat_1_desc:
+            'Автоматически находит вопросы по знаку «?» и вопросительным словам на русском, английском и узбекском.',
+          feat_2_title: 'Тихая фоновая загрузка',
+          feat_2_desc:
+            'Загружайте до 2 000 комментариев за секунды без прокрутки страницы и отрыва от просмотра видео.',
+          feat_3_title: 'Интерактивные таймкоды',
+          feat_3_desc:
+            'Собирает главы из описания видео и комментариев. Нажатие на таймкод мгновенно перематывает плеер.',
+          feat_4_title: 'Популярные темы и Watchlist',
+          feat_4_desc:
+            'Выделяет часто обсуждаемые слова и позволяет отслеживать ваши ключевые слова на всех видео.',
+          feat_5_title: 'Экспорт в CSV для Excel и JSON',
+          feat_5_desc:
+            'Скачивайте отфильтрованные комментарии и таймкоды в UTF-8 BOM CSV (корректная кириллица в Excel), JSON, Markdown или TXT.',
+          feat_6_title: 'Приватность и отсутствие трекинга',
+          feat_6_desc:
+            'Все данные обрабатываются локально. Внешние серверы не хранят историю вашего просмотра.',
+          pricing_title: 'Простые и честные тарифы',
+          pricing_subtitle:
+            'Базовые фильтры и таймкоды бесплатны. Подписка Pro за $2/мес открывает массовую загрузку и экспорт в CSV/JSON.',
+          plan_free_name: 'Free',
+          plan_free_period: '/ навсегда',
+          plan_free_desc: 'Для повседневного просмотра и быстрого поиска.',
+          free_item_1: 'Мгновенный поиск и подсветка слов',
+          free_item_2: 'Фильтры вопросов (RU / EN / UZ) и лайков автора',
+          free_item_3: 'Загрузка до 100 комментариев на видео',
+          free_item_4: 'Оглавление таймкодов и копирование для Notion',
+          free_item_5: 'Экспорт в Markdown (.md) и Text (.txt)',
+          free_cta: 'Включено бесплатно',
+          plan_pro_name: 'Pro',
+          plan_pro_period: '/ месяц',
+          plan_pro_desc: 'Для авторов, редакторов и аналитиков больших обсуждений.',
+          pro_item_1: 'Всё из бесплатной версии',
+          pro_item_2: 'Быстрая фоновая загрузка до 2 000 комментариев',
+          pro_item_3: 'Экспорт в Excel CSV (UTF-8 BOM) и JSON',
+          pro_item_4: 'Мониторинг ключевых слов (Watchlist)',
+          pro_item_5: 'Переносимая лицензия между компьютерами',
+          pro_cta: 'Перейти на Pro · $2/мес',
+          faq_title: 'Частые вопросы',
+          faq_1_q: 'Как активировать лицензию Pro?',
+          faq_1_a:
+            'После оплаты на почту придёт лицензионный ключ. Вставьте его в окно расширения — доступ откроется во всех вкладках.',
+          faq_2_q: 'Можно ли перенести ключ на другой компьютер?',
+          faq_2_a:
+            'Да. Нажмите «Деактивировать лицензию» в окне расширения и активируйте ключ на новом устройстве.',
+          faq_3_q: 'Собирает ли расширение мои данные YouTube?',
+          faq_3_a:
+            'Нет. Весь анализ комментариев и экспорт происходят локально в вашем браузере.',
+          faq_4_q: 'Куда писать при ошибке или для возврата средств?',
+          faq_4_a:
+            'Напишите в Telegram (@Bexruzbek_Nazarov) или на почту behruzbeknazarov001@gmail.com.',
+        },
+        uz: {
+          nav_features: 'Imkoniyatlar',
+          nav_pricing: 'Narxlar',
+          nav_faq: 'Savollar',
+          nav_privacy: 'Maxfiylik',
+          nav_cta: 'Pro · $2/oy',
+          hero_eyebrow: 'Chrome kengaytma · Bevosita YouTube’da ishlaydi',
+          hero_title: 'Minglab YouTube izohlarini filtrlang va vaqt belgilarini soniyalarda oling.',
+          hero_subtitle:
+            'Kontent mualliflari, tadqiqotchilar va tomoshabinlar uchun. O‘zbek, rus va ingliz tillaridagi savollarni toping, videoning kerakli soniyasiga o‘ting va jadvalga eksport qiling.',
+          hero_primary_btn: 'Pro tarifiga o‘tish ($2/oy)',
+          hero_secondary_btn: 'Yordam bilan bog‘lanish',
+          hero_meta_1: '✓ 100% brauzer ichida ishlaydi',
+          hero_meta_2: '✓ Sahifani scroll qilmasdan 2 000 tagacha izoh yuklash',
+          hero_meta_3: '✓ Istalgan vaqt bekor qilish',
+          preview_tab_comments: 'Izohlar',
+          preview_tab_timestamps: 'Vaqt belgilari',
+          preview_search: 'Izoh, kalit so‘z yoki @muallif bo‘yicha qidirish...',
+          features_title: 'Tezkor YouTube tahlili uchun barcha vositalar',
+          features_subtitle:
+            'YouTube’ning yorug‘ va qorong‘i rejimiga moslashgan panel bevosita izohlar tepasida ochiladi.',
+          feat_1_title: '3 tilda savollarni aniqlash',
+          feat_1_desc:
+            'O‘zbek, rus va ingliz tillaridagi savol belgisi («?») va savol so‘zlarini avtomatik ajratib beradi.',
+          feat_2_title: 'Fonda scrollsiz yuklash',
+          feat_2_desc:
+            'Videodan chalg‘imasdan soniyalar ichida fonda 2 000 tagacha izohni yuklab oling.',
+          feat_3_title: 'Interaktiv vaqt belgilari',
+          feat_3_desc:
+            'Tavsif va izohlardagi barcha vaqt belgilarini yig‘adi — bosishingiz bilan video o‘sha soniyaga o‘tadi.',
+          feat_4_title: 'Ommabop mavzular va Watchlist',
+          feat_4_desc:
+            'Eng ko‘p muhokama qilingan so‘zlarni ko‘ring va o‘zingizga kerakli kalit so‘zlarni kuzating.',
+          feat_5_title: 'Excel CSV va JSON eksport',
+          feat_5_desc:
+            'Filtrlangan izohlarni UTF-8 BOM CSV (Excel’da toza ko‘rinadi), JSON, Markdown yoki TXT shaklida yuklab oling.',
+          feat_6_title: 'To‘liq maxfiylik',
+          feat_6_desc:
+            'Izohlar va sozlamalar faqat sizning brauzeringizda qoladi — tashqi serverlarga yuborilmaydi.',
+          pricing_title: 'Oddiy va tushunarli narx',
+          pricing_subtitle:
+            'Asosiy filtr va vaqt belgilari bepul. Ko‘proq izoh yuklash va CSV/JSON eksport uchun Pro ($2/oy) ni tanlang.',
+          plan_free_name: 'Bepul',
+          plan_free_period: '/ doimiy',
+          plan_free_desc: 'Kundalik tomosha va tezkor qidiruv uchun.',
+          free_item_1: 'Jonli qidiruv va so‘zlarni belgilash',
+          free_item_2: 'UZ / RU / EN savollar va muallif yurakchasi filtri',
+          free_item_3: 'Har bir videoda 100 tagacha izoh yuklash',
+          free_item_4: 'Vaqt belgilari mundarijasi va Notion nusxalash',
+          free_item_5: 'Markdown (.md) va Text (.txt) eksport',
+          free_cta: 'Avtomatik yoqilgan',
+          plan_pro_name: 'Pro',
+          plan_pro_period: '/ oyiga',
+          plan_pro_desc: 'Mualliflar va katta muhokamalarni tahlil qiluvchilar uchun.',
+          pro_item_1: 'Bepul tarifdagi barcha imkoniyatlar',
+          pro_item_2: 'Fonda 2 000 tagacha izohni tezkor yuklash',
+          pro_item_3: 'Excel CSV (UTF-8 BOM) va JSON eksport',
+          pro_item_4: 'Shaxsiy kalit so‘zlar kuzatuvi (Watchlist)',
+          pro_item_5: 'Litsenziyani boshqa kompyuterga ko‘chirish imkoniyati',
+          pro_cta: 'Pro tarifiga o‘tish · $2/oy',
+          faq_title: 'Ko‘p beriladigan savollar',
+          faq_1_q: 'Pro litsenziyani qanday faollashtiraman?',
+          faq_1_a:
+            'To‘lovdan so‘ng emailga litsenziya kaliti keladi. Uni kengaytma oynasiga kiritsangiz, barcha tablarda Pro ochiladi.',
+          faq_2_q: 'Kalitni boshqa kompyuterga o‘tkazsam bo‘ladimi?',
+          faq_2_a:
+            'Ha. Kengaytma oynasida «Litsenziyani o‘chirish» tugmasini bosib, yangi kompyuterda qaytadan faollashtiring.',
+          faq_3_q: 'Kengaytma mening YouTube ma’lumotlarimni yig‘adimi?',
+          faq_3_a:
+            'Yo‘q. Barcha tahlil va eksport jarayonlari faqat sizning brauzeringiz ichida bajariladi.',
+          faq_4_q: 'Xato chiqsa yoki pulni qaytarish kerak bo‘lsa qayerga yozaman?',
+          faq_4_a:
+            'Telegram orqali @Bexruzbek_Nazarov ga yoki behruzbeknazarov001@gmail.com manziliga yozing.',
+        },
+      };
+
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang');
+          const dict = I18N[lang];
+          if (!dict) return;
+          document.documentElement.lang = lang;
+          document.querySelectorAll('[data-lang]').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) el.textContent = dict[key];
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
